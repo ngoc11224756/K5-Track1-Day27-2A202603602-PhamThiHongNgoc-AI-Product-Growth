@@ -1,8 +1,11 @@
 # Nhật ký hỗ trợ AI
 
-Ghi việc nào AI làm, việc nào bạn làm, và bạn kiểm lại thế nào. Ghi cả gợi ý của AI mà bạn **từ chối** và vì sao. Không trừ điểm vì dùng AI nhiều; chỉ trừ khi khai thiếu, hoặc không kiểm lại. Không dùng AI thì thay bảng bằng dòng `Không dùng AI trong bài này.` Xem [hướng dẫn](../docs/07-tram-5-cong-va-dashboard.md#ai-log).
+Ghi việc nào AI làm, việc nào bạn làm, và bạn kiểm lại thế nào. Ghi cả gợi ý của AI mà bạn **từ chối** và vì sao.
 
 | Việc | AI hay bạn? | Kiểm lại thế nào |
 |---|---|---|
-| <!-- TODO: ví dụ "Phân tầng 8 chỉ số" --> | <!-- TODO: ví dụ "AI soi, tôi quyết" --> | <!-- TODO: ví dụ "AI đòi thêm NPS; từ chối vì không viết được cột predicts" --> |
-| | | |
+| Chốt mô hình B2B và rà soát bảng đo được / chưa đo được (`1-model.md`) | Tôi xác định bài B (Harbor Docs) là B2B theo 3 câu hỏi; AI hỗ trợ rà soát độ chặt của câu chốt và phân loại trạng thái đo lường | Tự đối chiếu lại với Khối 1 trong `docs/02-bon-de.md`: giữ nguyên nhóm chỉ số gia hạn năm 2 (GRR, NRR) ở trạng thái "Chưa biết cách đo" thay vì gắn "Đo được hôm nay" |
+| Thiết kế 7 chỉ số và thẻ đèn (`2-metrics.csv`) | Tôi chọn khung 7 chỉ số B2B (2 báo sớm, 3 vận hành, 2 kết quả); AI phản biện định nghĩa mơ hồ và chuỗi `predicts` | AI gợi ý thêm 2 chỉ số là NPS nhân viên và tỷ lệ lỗi nhận diện giọng nói (WER); tôi **từ chối** đưa vào bảng chính vì vượt 8 chỉ số, NPS không viết được `predicts` rõ độ trễ và chưa có quy trình thu thập hằng tuần |
+| Suy ngưỡng TỰ TÍNH từ Khối 1 (`3-thresholds.md`) | Tôi và AI cùng lập công thức suy ngược cho O1, O2, O3, G1 từ mục tiêu hoàn vốn ≤ 12 tháng và runway 9 tháng | Tự bấm máy tính kiểm lại toàn bộ phép tính: xác nhận lãi gộp/ghế = 120.000đ − 30.000đ = 90.000đ (3,6 triệu/tháng cho 40 ghế), chi phí triển khai tối đa = 43,2tr − 35tr = 8,2tr (16,4 giờ kỹ sư), chi phí AI tối đa = 22.083đ/ghế; bác bỏ đề xuất đặt ngưỡng tròn 20% hay 50% không có phép tính |
+| Viết và red-team 5 luật xử lý (`4-rules.md`) | AI hỗ trợ red-team false positive và tính khả thi sáng thứ Hai cho 5 luật và guardrail | Bổ sung điều kiện cỡ mẫu `VÀ` (ví dụ ≥ 3 doanh nghiệp chờ triển khai ở Luật 1, ≥ 20 ghế ở Luật 2) để tránh kích hoạt nhầm khi chỉ có 1 khách ngoại lệ; **từ chối** gợi ý viết vế THÌ kiểu "tái cấu trúc toàn bộ đội bán hàng" vì quá lớn, đổi thành hành động làm được ngay sáng thứ Hai |
+| Tô màu dashboard từ Khối 2, cổng 90 ngày và kiểm hình thức (`5-dashboard.md`) | Thực hiện sau khi đã commit `3-thresholds.md`; AI hỗ trợ tính toán đối chiếu Khối 2 và rà soát bằng `scripts/kiem_nop_bai.py` | Tự kiểm lại trung vị TTFV P1–P5 = 41 ngày và trung bình L2 P1–P6 = 44,2%; giữ nguyên 4 chỉ số chưa có số trong Khối 2 ở màu XÁM và ghi rõ vào mục "Chưa đo được" thay vì tự bịa số |
